@@ -1,0 +1,338 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    color: white;
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+header p {
+    font-size: 1.2em;
+    opacity: 0.9;
+}
+
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+.input-section, .results-section {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.input-section h2, .results-section h2 {
+    color: #4a5568;
+    margin-bottom: 20px;
+    border-bottom: 3px solid #667eea;
+    padding-bottom: 10px;
+}
+
+.matrix-size, .tolerance-input, .max-iterations {
+    margin-bottom: 15px;
+}
+
+.matrix-size label, .tolerance-input label, .max-iterations label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #4a5568;
+}
+
+.matrix-size select, .tolerance-input input, .max-iterations input {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+.matrix-size select:focus, .tolerance-input input:focus, .max-iterations input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.matrix-input {
+    margin: 25px 0;
+}
+
+.equation {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 15px;
+    background: #f7fafc;
+    border-radius: 10px;
+    border-left: 4px solid #667eea;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.coefficient-input {
+    width: 70px;
+    padding: 8px;
+    border: 2px solid #e2e8f0;
+    border-radius: 6px;
+    text-align: center;
+    transition: border-color 0.3s;
+}
+
+.coefficient-input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+}
+
+.variable {
+    font-weight: 600;
+    color: #667eea;
+    min-width: 20px;
+}
+
+.equals {
+    margin: 0 10px;
+    font-weight: 600;
+    color: #4a5568;
+}
+
+.solve-btn, .clear-btn, .example-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: 10px;
+}
+
+.solve-btn {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+}
+
+.solve-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.clear-btn {
+    background: #e2e8f0;
+    color: #4a5568;
+}
+
+.clear-btn:hover {
+    background: #cbd5e0;
+}
+
+.example-btn {
+    background: #48bb78;
+    color: white;
+}
+
+.example-btn:hover {
+    background: #38a169;
+    transform: translateY(-2px);
+}
+
+.results {
+    min-height: 200px;
+}
+
+.placeholder {
+    color: #a0aec0;
+    text-align: center;
+    font-style: italic;
+    margin-top: 80px;
+}
+
+.solution {
+    background: #f0fff4;
+    border: 2px solid #9ae6b4;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.solution h3 {
+    color: #2d3748;
+    margin-bottom: 15px;
+}
+
+.solution-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.solution-item:last-child {
+    border-bottom: none;
+}
+
+.variable-name {
+    font-weight: 600;
+    color: #667eea;
+}
+
+.variable-value {
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+    color: #2d3748;
+    background: #f7fafc;
+    padding: 4px 8px;
+    border-radius: 4px;
+    border: 1px solid #e2e8f0;
+}
+
+.iterations-info {
+    background: #fffaf0;
+    border: 2px solid #faf089;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.residual-info {
+    background: #fff5f5;
+    border: 2px solid #fc8181;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.convergence-info {
+    background: #ebf8ff;
+    border: 2px solid #63b3ed;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.theory-section {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.theory-section h2 {
+    color: #4a5568;
+    margin-bottom: 20px;
+    border-bottom: 3px solid #667eea;
+    padding-bottom: 10px;
+}
+
+.theory-text h3 {
+    color: #4a5568;
+    margin: 20px 0 10px 0;
+}
+
+.theory-text ol, .theory-text ul {
+    margin-left: 20px;
+    margin-bottom: 15px;
+}
+
+.theory-text li {
+    margin-bottom: 8px;
+}
+
+.formula {
+    background: #f7fafc;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 4px solid #667eea;
+    font-family: 'Cambria Math', serif;
+    font-size: 1.2em;
+    text-align: center;
+    margin: 15px 0;
+    overflow-x: auto;
+}
+
+.warning {
+    background: #fffaf0;
+    border: 2px solid #faf089;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 15px 0;
+    color: #744210;
+}
+
+.error {
+    background: #fff5f5;
+    border: 2px solid #fc8181;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 15px 0;
+    color: #c53030;
+}
+
+.success {
+    background: #f0fff4;
+    border: 2px solid #9ae6b4;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 15px 0;
+    color: #276749;
+}
+
+.iteration-steps {
+    background: #f7fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 15px 0;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.iteration-step {
+    margin-bottom: 10px;
+    padding: 10px;
+    background: white;
+    border-radius: 6px;
+    border-left: 3px solid #667eea;
+}
+
+.step-number {
+    font-weight: 600;
+    color: #667eea;
+    margin-bottom: 5px;
+}
